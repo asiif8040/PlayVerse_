@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060813"/>
+      <stop offset="100%" stop-color="#311042"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="100" cy="70" r="2" fill="#E2E8F0" opacity="0.6"/>
+  <circle cx="520" cy="80" r="2.5" fill="#E2E8F0" opacity="0.7"/>
+  <circle cx="460" cy="280" r="2" fill="#E2E8F0" opacity="0.5"/>
+  <circle cx="180" cy="290" r="1.5" fill="#E2E8F0" opacity="0.5"/>
+  <!-- Ship 1 -->
+  <polygon points="240,180 175,150 190,180 175,210" fill="#38BDF8"/>
+  <!-- Laser -->
+  <rect x="265" y="177" width="48" height="6" rx="3" fill="#FACC15"/>
+  <rect x="340" y="177" width="48" height="6" rx="3" fill="#FACC15"/>
+  <!-- Ship 2 -->
+  <polygon points="430,180 495,150 480,180 495,210" fill="#F43F5E"/>
+</svg>

@@ -1,0 +1,20 @@
+{
+  "name": "playverse-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspaces --if-present",
+    "dev:web": "npm --workspace=@playverse/web run dev",
+    "dev:server": "npm --workspace=@playverse/game-server run dev",
+    "build": "npm run build --workspace=@playverse/shared-types --workspace=@playverse/game-utils --workspace=@playverse/game-registry --workspace=@playverse/game-core --workspace=@playverse/game-server --workspace=@playverse/web",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

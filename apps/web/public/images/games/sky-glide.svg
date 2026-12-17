@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse"><stop stop-color="#07111E"/><stop offset="1" stop-color="#0E7490"/></linearGradient></defs>
+  <rect width="640" height="360" fill="url(#g)"/>
+  <rect x="360" y="0" width="52" height="130" rx="8" fill="#10B981"/>
+  <rect x="360" y="230" width="52" height="130" rx="8" fill="#10B981"/>
+  <polygon points="210,180 165,160 175,180 165,200" fill="#38BDF8"/>
+  <circle cx="215" cy="180" r="8" fill="#FACC15"/>
+</svg>

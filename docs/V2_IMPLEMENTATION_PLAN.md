@@ -1,0 +1,22 @@
+# PLAYVERSE V2 — Phased Implementation Plan
+
+- **Phase A**: Audit, `V2_AUDIT.md`, `V2_IMPLEMENTATION_PLAN.md`, `GAME_MODE_ARCHITECTURE.md`, and V2 Supabase schema migration (`0002_v2_progression_and_saves.sql`).
+- **Phase B**: Upgraded UI/UX, Steam/CrazyGames-inspired dark gaming homepage (Hero, Featured Carousel, Continue Playing, Recommended, Solo, Bots, Multiplayer, 3D, Simulations, Trending), expanded navigation + mobile bottom bar.
+- **Phase C**: Upgraded `GameRegistry` (`engine`, `gameType`, `supportedModes`, `difficulty`, `estimatedPlayTime`) + Universal `GameModeSelector` + `UniversalGameLauncher` (Countdown, Pause menu, Settings modal, Web Audio SFX, Game-over screen).
+- **Phase D–E**: Solo & AI Games Suite:
+  - `ChessVsAiGame` (Minimax/alpha-beta + `chess.js` with Easy/Medium/Hard/Expert, hints, undo, captured pieces, move history, clock)
+  - `SudokuGame` (4 difficulties, notes mode, mistake counter, hint, timer, daily challenge)
+  - `MinesweeperGame` (3 grid sizes, flagging, flood-fill, timer, best times)
+  - `SolitaireGame` (Klondike draw-1/3, click/drag move, undo, auto-complete, score, timer)
+  - `MemoryMatchGame`, `SkyGlideGame` (original Flappy-style physics arcade), `SoloSnakeGame`, `SoloSpaceShooterGame`
+  - AI opponents for `TicTacToe` (minimax) and `ConnectFour` (alpha-beta)
+- **Phase F–G**: Smart Matchmaking UI + Configurable Bot Fallback (12s search timeout -> "No players available right now. Want to play against AI?" with AI/BOT badge, Easy/Medium/Hard/Expert difficulty, never masquerading bots as humans).
+- **Phase H–I**: Three.js 3D Engine & Games:
+  - `ThreeRunnerGame` (3D Endless Runner: lanes, jump, slide, obstacles, collectibles, increasing speed, swipe controls)
+  - `ThreeDrivingGame` (3D Driving Simulator: steering, accel/brake/reverse, traffic, speedometer, camera views, mobile controls)
+  - `ThreeBallRollGame` (3D Ball Roll: physics-based movement, rotating platforms, checkpoints, collectibles)
+- **Phase J**: Simulation Games Framework + Persistent Save/Load:
+  - `CityBuilderGame` (roads, residential/commercial/industrial, power/water, population, happiness, taxes, save/load)
+  - `FarmingSimGame` (plant/water/harvest, seeds/market, upgrades, day/night & weather, save/load)
+- **Phase K**: Player Progression (XP, Levels, Streaks, Badges, Continue Playing, Daily Challenges) + Audio/Graphics Settings.
+- **Phase L**: Unit tests for AI/solvers/simulations, `next build` & `tsc` verification, and live server verification.
