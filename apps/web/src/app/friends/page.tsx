@@ -53,11 +53,8 @@ export default function FriendsPage() {
       addressee: UserProfile;
     }>) {
       const other = row.requester_id === userId ? row.addressee : row.requester;
-      if (row.status === "accepted") {
-        accepted.push({ ...row, other });
-      } else if (row.status === "pending" && row.addressee_id === userId) {
-        incoming.push({ ...row, other });
-      }
+      if (row.status === "accepted") accepted.push({ ...row, other });
+      else if (row.status === "pending" && row.addressee_id === userId) incoming.push({ ...row, other });
     }
     setFriends(accepted);
     setPendingIncoming(incoming);
@@ -119,9 +116,9 @@ export default function FriendsPage() {
     return (
       <div className="mx-auto max-w-4xl px-4 py-12">
         <EmptyState
-          icon={<Users className="h-6 w-6" />}
+          icon={<Users className="h-5 w-5" />}
           title="Sign in to manage Friends"
-          description="Create an account or log in to add friends, view online status, and send game invites."
+          description="Create an account or sign in to add friends and send game invites."
           action={
             <Link href="/auth/login">
               <Button variant="primary">Sign In</Button>
@@ -133,19 +130,18 @@ export default function FriendsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 space-y-8">
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 space-y-6">
       <div>
-        <h1 className="text-3xl font-bold text-white">Friends & Invites</h1>
-        <p className="mt-1 text-sm text-slate-400">
-          Find players, accept friend requests, and jump into private matches together.
+        <h1 className="text-2xl font-semibold tracking-tight text-[#171717]">Friends</h1>
+        <p className="mt-1 text-sm text-[#737373]">
+          Find players, accept requests, and invite friends to private matches.
         </p>
       </div>
 
-      {/* Search Users */}
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Search className="h-5 w-5 text-blue-400" />
+          <CardTitle className="flex items-center gap-2 text-sm">
+            <Search className="h-4 w-4 text-[#737373]" />
             Find Players
           </CardTitle>
         </CardHeader>
@@ -156,22 +152,20 @@ export default function FriendsPage() {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by username..."
             />
-            <Button type="submit" variant="primary">
-              Search
-            </Button>
+            <Button type="submit" variant="primary">Search</Button>
           </form>
           {searchResults.length > 0 && (
             <div className="space-y-2">
               {searchResults.map((u) => (
                 <div
                   key={u.id}
-                  className="flex items-center justify-between rounded-xl bg-[#151C2C]/60 px-4 py-2.5"
+                  className="flex items-center justify-between rounded-xl border border-[#E7E5E4] bg-[#FAFAF9] px-4 py-2.5"
                 >
-                  <Link href={`/profile/${u.id}`} className="text-sm font-medium text-white hover:underline">
+                  <Link href={`/profile/${u.id}`} className="text-sm font-medium text-[#171717] hover:underline">
                     {u.username}
                   </Link>
-                  <Button size="sm" variant="secondary" onClick={() => sendRequest(u.id)}>
-                    <UserPlus className="h-4 w-4" />
+                  <Button size="sm" variant="outline" onClick={() => sendRequest(u.id)}>
+                    <UserPlus className="h-3.5 w-3.5" />
                     Add Friend
                   </Button>
                 </div>
@@ -182,21 +176,20 @@ export default function FriendsPage() {
       </Card>
 
       <div className="grid gap-6 md:grid-cols-2">
-        {/* Pending Requests */}
         <Card>
           <CardHeader>
-            <CardTitle>Pending Requests ({pendingIncoming.length})</CardTitle>
+            <CardTitle className="text-sm">Pending Requests ({pendingIncoming.length})</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-2.5">
+          <CardContent className="space-y-2">
             {pendingIncoming.length === 0 ? (
-              <p className="text-xs text-slate-500 py-4">No pending friend requests.</p>
+              <p className="text-xs text-[#737373] py-4">No pending friend requests.</p>
             ) : (
               pendingIncoming.map((req) => (
                 <div
                   key={req.id}
-                  className="flex items-center justify-between rounded-xl bg-[#151C2C]/60 px-3.5 py-2.5"
+                  className="flex items-center justify-between rounded-xl border border-[#E7E5E4] bg-[#FAFAF9] px-3.5 py-2.5"
                 >
-                  <span className="text-sm font-medium text-white">{req.other?.username}</span>
+                  <span className="text-sm font-medium text-[#171717]">{req.other?.username}</span>
                   <div className="flex gap-1.5">
                     <Button size="icon" variant="primary" onClick={() => respondRequest(req.id, "accepted")}>
                       <Check className="h-4 w-4" />
@@ -211,37 +204,32 @@ export default function FriendsPage() {
           </CardContent>
         </Card>
 
-        {/* Friends List */}
         <Card>
           <CardHeader>
-            <CardTitle>Your Friends ({friends.length})</CardTitle>
+            <CardTitle className="text-sm">Your Friends ({friends.length})</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-2.5">
+          <CardContent className="space-y-2">
             {friends.length === 0 ? (
-              <p className="text-xs text-slate-500 py-4">No friends added yet.</p>
+              <p className="text-xs text-[#737373] py-4">No friends added yet.</p>
             ) : (
               friends.map((f) => (
                 <div
                   key={f.id}
-                  className="flex items-center justify-between rounded-xl bg-[#151C2C]/60 px-3.5 py-2.5"
+                  className="flex items-center justify-between rounded-xl border border-[#E7E5E4] bg-[#FAFAF9] px-3.5 py-2.5"
                 >
                   <div className="flex items-center gap-2">
-                    <Link href={`/profile/${f.other?.id}`} className="text-sm font-medium text-white hover:underline">
+                    <Link href={`/profile/${f.other?.id}`} className="text-sm font-medium text-[#171717] hover:underline">
                       {f.other?.username}
                     </Link>
-                    <Badge variant="default">Player</Badge>
+                    <Badge>Player</Badge>
                   </div>
                   <div className="flex gap-1.5">
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      onClick={() => inviteFriend(f.other.id, f.other.username)}
-                    >
+                    <Button size="sm" variant="outline" onClick={() => inviteFriend(f.other.id, f.other.username)}>
                       <Send className="h-3.5 w-3.5" />
                       Invite
                     </Button>
                     <Button size="icon" variant="ghost" onClick={() => removeFriend(f.id)}>
-                      <Trash2 className="h-4 w-4 text-rose-400" />
+                      <Trash2 className="h-4 w-4 text-rose-600" />
                     </Button>
                   </div>
                 </div>

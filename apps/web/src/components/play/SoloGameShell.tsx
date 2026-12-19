@@ -14,7 +14,6 @@ import {
   VolumeX,
   Bot,
   Trophy,
-  Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -34,7 +33,7 @@ interface SoloGameShellProps {
     difficulty: BotDifficulty;
     restartKey: number;
     soundVol: number;
-    graphicsQuality: "low" | "medium" | "high";
+    graphicsQuality: "low" | "medium" | "high" | "ultra";
     reportGameOver: (result: {
       score: number;
       won: boolean;
@@ -105,34 +104,34 @@ export function SoloGameShell({
   return (
     <div
       ref={containerRef}
-      className="mx-auto max-w-6xl px-3 py-4 sm:px-6 sm:py-6 space-y-4 bg-[#07090F]"
+      className="mx-auto max-w-6xl px-3 py-4 sm:px-6 sm:py-6 space-y-4 bg-white"
     >
-      {/* Top HUD */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-[#0E131F] px-4 py-3">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <h1 className="text-base sm:text-lg font-bold text-white">{game.title}</h1>
-          <Badge variant="primary">
+      {/* Minimal Top HUD */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E7E5E4] bg-[#FAFAF9] px-4 py-2.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <h1 className="text-sm sm:text-base font-semibold text-[#171717]">{game.title}</h1>
+          <Badge>
             {mode === "VS_AI"
-              ? "VS AI"
+              ? "Against AI"
               : mode === "LOCAL_MULTIPLAYER"
               ? "Local 2P"
               : "Solo"}
           </Badge>
           {mode === "VS_AI" && (
-            <Badge variant="secondary" className="gap-1">
+            <Badge className="gap-1">
               <Bot className="h-3 w-3" />
-              AI / BOT ({difficulty.toUpperCase()})
+              AI ({difficulty})
             </Badge>
           )}
         </div>
 
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex items-center gap-1.5">
           {mode === "VS_AI" && onChangeDifficulty && (
             <select
               value={difficulty}
               onChange={(e) => onChangeDifficulty(e.target.value as BotDifficulty)}
               aria-label="Bot difficulty"
-              className="h-9 rounded-xl border border-slate-800 bg-[#151C2C] px-2.5 text-xs text-slate-200"
+              className="h-8 rounded-lg border border-[#E7E5E4] bg-white px-2.5 text-xs text-[#171717]"
             >
               <option value="easy">Easy</option>
               <option value="medium">Medium</option>
@@ -189,15 +188,15 @@ export function SoloGameShell({
               <Maximize2 className="h-4 w-4" />
             )}
           </Button>
-          <Button variant="danger" size="sm" onClick={onExit}>
-            <LogOut className="h-4 w-4" />
+          <Button variant="outline" size="sm" onClick={onExit}>
+            <LogOut className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Exit</span>
           </Button>
         </div>
       </div>
 
-      {/* Canvas Container */}
-      <div className="relative rounded-2xl border border-slate-800 bg-[#0B0F1A] p-3 sm:p-6 min-h-[480px] flex flex-col items-center justify-center">
+      {/* Immersive Canvas Container */}
+      <div className="relative rounded-2xl border border-[#E7E5E4] bg-[#F7F7F5] p-3 sm:p-5 min-h-[480px] flex flex-col items-center justify-center">
         {children({
           paused: paused || settingsOpen || Boolean(gameOver),
           difficulty,
@@ -207,12 +206,11 @@ export function SoloGameShell({
           reportGameOver,
         })}
 
-        {/* Pause Overlay */}
         {paused && !gameOver && (
-          <div className="absolute inset-0 z-20 flex items-center justify-center rounded-2xl bg-black/75 backdrop-blur-sm p-4">
-            <div className="w-full max-w-xs rounded-2xl border border-slate-700 bg-[#0E131F] p-6 text-center space-y-4 shadow-2xl">
-              <h2 className="text-xl font-bold text-white">Game Paused</h2>
-              <div className="space-y-2.5">
+          <div className="absolute inset-0 z-20 flex items-center justify-center rounded-2xl bg-white/80 backdrop-blur-sm p-4">
+            <div className="w-full max-w-xs rounded-2xl border border-[#E7E5E4] bg-white p-6 text-center space-y-4 shadow-lg">
+              <h2 className="text-lg font-semibold text-[#171717]">Paused</h2>
+              <div className="space-y-2">
                 <Button variant="primary" className="w-full" onClick={() => setPaused(false)}>
                   <Play className="h-4 w-4" />
                   Resume
@@ -221,49 +219,39 @@ export function SoloGameShell({
                   <RotateCcw className="h-4 w-4" />
                   Restart
                 </Button>
-                <Button
-                  variant="outline"
-                  className="w-full"
-                  onClick={() => setSettingsOpen(true)}
-                >
+                <Button variant="outline" className="w-full" onClick={() => setSettingsOpen(true)}>
                   <Settings className="h-4 w-4" />
                   Settings
                 </Button>
-                <Button variant="ghost" className="w-full text-rose-400" onClick={onExit}>
-                  Exit to Mode Select
+                <Button variant="ghost" className="w-full text-rose-600" onClick={onExit}>
+                  Exit Game
                 </Button>
               </div>
             </div>
           </div>
         )}
 
-        {/* Game Over Overlay */}
         {gameOver && (
-          <div className="absolute inset-0 z-20 flex items-center justify-center rounded-2xl bg-black/80 backdrop-blur-sm p-4">
-            <div className="w-full max-w-sm rounded-2xl border border-blue-500/40 bg-[#0E131F] p-6 text-center space-y-4 shadow-2xl">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-400">
-                <Trophy className="h-6 w-6" />
+          <div className="absolute inset-0 z-20 flex items-center justify-center rounded-2xl bg-white/85 backdrop-blur-sm p-4">
+            <div className="w-full max-w-sm rounded-2xl border border-[#E7E5E4] bg-white p-6 text-center space-y-4 shadow-lg">
+              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[#F7F7F5] border border-[#E7E5E4] text-[#171717]">
+                <Trophy className="h-5 w-5" />
               </div>
               <div>
-                <h2 className="text-xl font-bold text-white">
-                  {gameOver.won ? "Victory!" : "Game Over"}
+                <h2 className="text-lg font-semibold text-[#171717]">
+                  {gameOver.won ? "Completed" : "Game Over"}
                 </h2>
-                <p className="text-sm text-slate-300 mt-1">{gameOver.summary}</p>
+                <p className="text-sm text-[#737373] mt-1">{gameOver.summary}</p>
               </div>
-              <div className="flex items-center justify-center gap-3">
-                <Badge variant="primary" className="px-3 py-1">
-                  Score: {gameOver.score}
-                </Badge>
-                <Badge variant="success" className="px-3 py-1">
-                  <Sparkles className="h-3 w-3" />+{gameOver.xpEarned} XP
-                </Badge>
+              <div className="flex items-center justify-center gap-2">
+                <Badge>Score: {gameOver.score}</Badge>
+                <Badge variant="success">+{gameOver.xpEarned} XP</Badge>
               </div>
               <div className="flex gap-2.5 pt-2">
                 <Button variant="primary" className="flex-1" onClick={handleRestart}>
-                  <RotateCcw className="h-4 w-4" />
                   Play Again
                 </Button>
-                <Button variant="secondary" className="flex-1" onClick={onExit}>
+                <Button variant="outline" className="flex-1" onClick={onExit}>
                   Switch Mode
                 </Button>
               </div>

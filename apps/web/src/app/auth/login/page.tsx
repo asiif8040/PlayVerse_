@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Gamepad2, Mail, Lock, AlertCircle } from "lucide-react";
+import { Mail, Lock, AlertCircle } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,7 +21,7 @@ export default function LoginPage() {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!supabase) {
-      setError("Supabase is not configured. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to .env.local.");
+      setError("Supabase is not configured. You can play solo, AI, and guest multiplayer without an account.");
       return;
     }
     setLoading(true);
@@ -47,76 +47,59 @@ export default function LoginPage() {
     }
     await supabase.auth.signInWithOAuth({
       provider: "google",
-      options: {
-        redirectTo: `${window.location.origin}/auth/callback`,
-      },
+      options: { redirectTo: `${window.location.origin}/auth/callback` },
     });
   };
 
   return (
     <div className="mx-auto flex min-h-[calc(100vh-12rem)] max-w-md items-center px-4 py-12">
       <Card className="w-full">
-        <CardHeader className="text-center space-y-2">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-violet-600">
-            <Gamepad2 className="h-6 w-6 text-white" />
-          </div>
-          <CardTitle className="text-2xl">Welcome back to PLAYVERSE</CardTitle>
-          <p className="text-xs text-slate-400">
-            Sign in to save match history, climb leaderboards, and play with friends.
+        <CardHeader className="text-center space-y-1.5">
+          <CardTitle className="text-xl">Sign in to PLAYVERSE</CardTitle>
+          <p className="text-xs text-[#737373]">
+            Save progress, view match history, and compete on leaderboards.
           </p>
         </CardHeader>
         <CardContent className="space-y-4">
-          {!supabase && (
-            <div className="flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
-              <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-              <span>
-                Supabase environment variables are not set. You can still play multiplayer games as a guest!
-              </span>
-            </div>
-          )}
-
           {error && (
-            <div className="flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-200">
+            <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">
               <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
 
           <form onSubmit={handleLogin} className="space-y-3.5">
-            <div className="space-y-1.5">
-              <label className="text-xs font-medium text-slate-300">Email</label>
+            <div className="space-y-1">
+              <label className="text-xs font-medium text-[#171717]">Email</label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                <Mail className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#737373]" />
                 <Input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="player@example.com"
-                  className="pl-9"
+                  placeholder="you@example.com"
+                  className="pl-8"
                 />
               </div>
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-1">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-medium text-slate-300">Password</label>
-                <Link
-                  href="/auth/forgot-password"
-                  className="text-xs text-blue-400 hover:text-blue-300"
-                >
+                <label className="text-xs font-medium text-[#171717]">Password</label>
+                <Link href="/auth/forgot-password" className="text-xs text-[#737373] hover:text-[#171717]">
                   Forgot password?
                 </Link>
               </div>
               <div className="relative">
-                <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                <Lock className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#737373]" />
                 <Input
                   type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="pl-9"
+                  className="pl-8"
                 />
               </div>
             </div>
@@ -128,25 +111,20 @@ export default function LoginPage() {
 
           <div className="relative py-1">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-slate-800" />
+              <div className="w-full border-t border-[#E7E5E4]" />
             </div>
             <div className="relative flex justify-center text-xs">
-              <span className="bg-[#0E131F] px-2 text-slate-500">or</span>
+              <span className="bg-white px-2 text-[#737373]">or</span>
             </div>
           </div>
 
-          <Button
-            type="button"
-            variant="secondary"
-            className="w-full"
-            onClick={handleGoogleLogin}
-          >
+          <Button type="button" variant="outline" className="w-full" onClick={handleGoogleLogin}>
             Continue with Google
           </Button>
 
-          <p className="text-center text-xs text-slate-400">
+          <p className="text-center text-xs text-[#737373]">
             Don&apos;t have an account?{" "}
-            <Link href="/auth/signup" className="text-blue-400 hover:text-blue-300 font-medium">
+            <Link href="/auth/signup" className="text-[#171717] font-medium hover:underline">
               Create one
             </Link>
           </p>

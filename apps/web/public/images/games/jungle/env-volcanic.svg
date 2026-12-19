@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#2A0F0B"/>
+  <polygon points="170,360 275,150 365,150 470,360" fill="#451A03"/>
+  <rect x="0" y="290" width="170" height="70" fill="#EA580C" opacity="0.7"/>
+  <rect x="470" y="290" width="170" height="70" fill="#EA580C" opacity="0.7"/>
+  <circle cx="320" cy="235" r="28" fill="#78716C"/>
+  <circle cx="320" cy="180" r="14" fill="#10B981"/>
+</svg>

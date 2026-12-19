@@ -80,7 +80,6 @@ export function SmartMatchmaking({
         const next = prev + 1;
         if (next >= FALLBACK_WAIT_SECONDS && !showFallbackPrompt) {
           if (game.supportsAI && settings.autoBotFallback) {
-            // Consent-based auto fallback enabled in settings
             void roomRef.current?.leave(true);
             onFallbackToBot();
           } else {
@@ -127,53 +126,47 @@ export function SmartMatchmaking({
   };
 
   return (
-    <div className="mx-auto max-w-lg px-4 py-16">
-      <div className="rounded-3xl border border-slate-800 bg-[#0E131F] p-8 text-center space-y-6 shadow-2xl">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-500/15 text-blue-400 border border-blue-500/30">
-          {error ? (
-            <AlertCircle className="h-8 w-8 text-rose-400" />
-          ) : (
-            <Globe className="h-8 w-8 animate-pulse" />
-          )}
+    <div className="mx-auto max-w-md px-4 py-16">
+      <div className="rounded-2xl border border-[#E7E5E4] bg-white p-8 text-center space-y-5 shadow-xs">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#F7F7F5] border border-[#E7E5E4] text-[#171717]">
+          {error ? <AlertCircle className="h-6 w-6 text-rose-600" /> : <Globe className="h-6 w-6" />}
         </div>
 
         <div>
-          <Badge variant="primary" className="mb-2">
-            {game.title} • Online Matchmaking
-          </Badge>
-          <h2 className="text-xl font-bold text-white">
+          <Badge className="mb-2">{game.title}</Badge>
+          <h2 className="text-lg font-semibold text-[#171717]">
             {error
-              ? "Matchmaking Server Offline"
+              ? "Server Unavailable"
               : showFallbackPrompt
               ? "No players available right now"
-              : "Searching for online opponents..."}
+              : "Searching for opponents..."}
           </h2>
-          <p className="mt-1.5 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-[#737373]">
             {error
               ? error
               : showFallbackPrompt
-              ? "Would you like to play against an AI bot instead, or keep searching?"
-              : `Elapsed time: ${elapsed}s • Playing as ${displayName}`}
+              ? "Want to play against an AI bot instead, or keep searching?"
+              : `Elapsed: ${elapsed}s · ${displayName}`}
           </p>
         </div>
 
         {!error && !showFallbackPrompt && (
-          <div className="flex items-center justify-center gap-2 text-xs text-slate-400">
-            <Loader2 className="h-4 w-4 animate-spin text-blue-400" />
-            <span>Scanning compatible public rooms...</span>
+          <div className="flex items-center justify-center gap-2 text-xs text-[#737373]">
+            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            <span>Scanning open rooms...</span>
           </div>
         )}
 
-        <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
+        <div className="flex flex-col sm:flex-row gap-2 pt-2">
           {game.supportsAI && (showFallbackPrompt || error) && (
             <Button variant="primary" className="flex-1" onClick={handlePlayBot}>
               <Bot className="h-4 w-4" />
-              Play Against Bot
+              Play Against AI
             </Button>
           )}
           {!error && showFallbackPrompt && (
             <Button
-              variant="secondary"
+              variant="outline"
               className="flex-1"
               onClick={() => {
                 setElapsed(0);

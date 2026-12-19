@@ -36,22 +36,22 @@ export function AdminActionsClient({ games, users, reports }: AdminActionsProps)
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>Game Management</CardTitle>
+          <CardTitle className="text-sm">Game Management</CardTitle>
         </CardHeader>
         <CardContent className="space-y-2">
           {games.map((g) => (
             <div
               key={g.id}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#151C2C]/60 px-4 py-3"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E7E5E4] bg-[#FAFAF9] px-4 py-3"
             >
               <div>
-                <p className="text-sm font-medium text-white">{g.title}</p>
-                <p className="text-xs text-slate-400">{g.category}</p>
+                <p className="text-sm font-medium text-[#171717]">{g.title}</p>
+                <p className="text-xs text-[#737373]">{g.category}</p>
               </div>
               <div className="flex items-center gap-2">
                 <Button
                   size="sm"
-                  variant={g.is_featured ? "primary" : "secondary"}
+                  variant={g.is_featured ? "primary" : "outline"}
                   onClick={() =>
                     callAdmin({
                       action: "toggle_game_featured",
@@ -64,7 +64,7 @@ export function AdminActionsClient({ games, users, reports }: AdminActionsProps)
                 </Button>
                 <Button
                   size="sm"
-                  variant={g.is_published ? "outline" : "danger"}
+                  variant={g.is_published ? "secondary" : "danger"}
                   onClick={() =>
                     callAdmin({
                       action: "toggle_game_publish",
@@ -84,21 +84,21 @@ export function AdminActionsClient({ games, users, reports }: AdminActionsProps)
       <div className="grid gap-6 md:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Users</CardTitle>
+            <CardTitle className="text-sm">Users</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
             {users.map((u) => (
               <div
                 key={u.id}
-                className="flex items-center justify-between rounded-xl bg-[#151C2C]/60 px-3.5 py-2.5"
+                className="flex items-center justify-between rounded-xl border border-[#E7E5E4] bg-[#FAFAF9] px-3.5 py-2.5"
               >
                 <div className="flex items-center gap-2">
-                  <span className="text-sm text-white">{u.username}</span>
-                  <Badge variant="default">{u.role}</Badge>
+                  <span className="text-sm text-[#171717]">{u.username}</span>
+                  <Badge>{u.role}</Badge>
                 </div>
                 <Button
                   size="sm"
-                  variant={u.is_banned ? "secondary" : "danger"}
+                  variant={u.is_banned ? "outline" : "danger"}
                   onClick={() =>
                     callAdmin({
                       action: "toggle_user_ban",
@@ -116,26 +116,24 @@ export function AdminActionsClient({ games, users, reports }: AdminActionsProps)
 
         <Card>
           <CardHeader>
-            <CardTitle>Reports</CardTitle>
+            <CardTitle className="text-sm">Reports</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
             {reports.length === 0 ? (
-              <p className="text-xs text-slate-500 py-4">No user reports.</p>
+              <p className="text-xs text-[#737373] py-4">No user reports.</p>
             ) : (
               reports.map((r) => (
                 <div
                   key={r.id}
-                  className="flex items-center justify-between rounded-xl bg-[#151C2C]/60 px-3.5 py-2.5"
+                  className="flex items-center justify-between rounded-xl border border-[#E7E5E4] bg-[#FAFAF9] px-3.5 py-2.5"
                 >
                   <div>
-                    <p className="text-xs text-white">{r.reason}</p>
-                    <Badge variant="warning" className="mt-1">
-                      {r.status}
-                    </Badge>
+                    <p className="text-xs text-[#171717]">{r.reason}</p>
+                    <Badge variant="warning" className="mt-1">{r.status}</Badge>
                   </div>
                   <Button
                     size="sm"
-                    variant="secondary"
+                    variant="outline"
                     onClick={() =>
                       callAdmin({
                         action: "update_report",

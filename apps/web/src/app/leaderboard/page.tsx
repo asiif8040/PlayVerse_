@@ -17,7 +17,7 @@ export default async function LeaderboardPage({
   const period = sp.period ?? "all";
   const page = Math.max(1, Number(sp.page ?? 1));
   const pageSize = 20;
-  const games = getPublishedGames();
+  const games = getPublishedGames().filter((g) => g.supportsMultiplayer);
 
   const supabase = await createServerSupabase();
   let rows: Array<{
@@ -38,15 +38,11 @@ export default async function LeaderboardPage({
       .order("rating", { ascending: false })
       .range((page - 1) * pageSize, page * pageSize - 1);
 
-    if (selectedGame !== "all") {
-      query = query.eq("game_id", selectedGame);
-    }
+    if (selectedGame !== "all") query = query.eq("game_id", selectedGame);
     if (period === "weekly") {
-      const since = new Date(Date.now() - 7 * 86400_000).toISOString();
-      query = query.gte("updated_at", since);
+      query = query.gte("updated_at", new Date(Date.now() - 7 * 86400_000).toISOString());
     } else if (period === "monthly") {
-      const since = new Date(Date.now() - 30 * 86400_000).toISOString();
-      query = query.gte("updated_at", since);
+      query = query.gte("updated_at", new Date(Date.now() - 30 * 86400_000).toISOString());
     }
 
     const { data } = await query;
@@ -71,24 +67,23 @@ export default async function LeaderboardPage({
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="flex items-center gap-2.5 text-3xl font-bold text-white">
-            <Trophy className="h-7 w-7 text-amber-400" />
-            Global Leaderboards
+          <h1 className="text-2xl font-semibold tracking-tight text-[#171717]">
+            Leaderboard
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
-            Server-verified rankings updated after every completed multiplayer match.
+          <p className="mt-1 text-sm text-[#737373]">
+            Server-verified rankings from completed online multiplayer matches.
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5">
           {["all", "weekly", "monthly"].map((p) => (
             <Link
               key={p}
               href={`/leaderboard?game=${selectedGame}&period=${p}`}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors ${
+              className={`rounded-full px-3.5 py-1 text-xs font-medium border transition-colors ${
                 period === p
-                  ? "border-blue-500 bg-blue-500/20 text-blue-200"
-                  : "border-slate-800 bg-[#0E131F] text-slate-400 hover:text-white"
+                  ? "border-[#171717] bg-[#171717] text-white"
+                  : "border-[#E7E5E4] bg-white text-[#737373] hover:text-[#171717]"
               }`}
             >
               {p === "all" ? "All Time" : p === "weekly" ? "Weekly" : "Monthly"}
@@ -97,14 +92,13 @@ export default async function LeaderboardPage({
         </div>
       </div>
 
-      {/* Game filter tabs */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1.5 border-b border-[#E7E5E4] pb-4">
         <Link
           href={`/leaderboard?game=all&period=${period}`}
-          className={`rounded-xl px-3.5 py-1.5 text-xs font-medium border ${
+          className={`rounded-lg px-3 py-1.5 text-xs font-medium border ${
             selectedGame === "all"
-              ? "border-violet-500 bg-violet-500/20 text-violet-200"
-              : "border-slate-800 bg-[#0E131F] text-slate-400 hover:text-white"
+              ? "border-[#171717] bg-[#F7F7F5] text-[#171717]"
+              : "border-[#E7E5E4] bg-white text-[#737373] hover:text-[#171717]"
           }`}
         >
           All Games
@@ -113,10 +107,10 @@ export default async function LeaderboardPage({
           <Link
             key={g.id}
             href={`/leaderboard?game=${g.id}&period=${period}`}
-            className={`rounded-xl px-3.5 py-1.5 text-xs font-medium border ${
+            className={`rounded-lg px-3 py-1.5 text-xs font-medium border ${
               selectedGame === g.id
-                ? "border-violet-500 bg-violet-500/20 text-violet-200"
-                : "border-slate-800 bg-[#0E131F] text-slate-400 hover:text-white"
+                ? "border-[#171717] bg-[#F7F7F5] text-[#171717]"
+                : "border-[#E7E5E4] bg-white text-[#737373] hover:text-[#171717]"
             }`}
           >
             {g.title}
@@ -126,42 +120,39 @@ export default async function LeaderboardPage({
 
       {rows.length === 0 ? (
         <EmptyState
-          icon={<Trophy className="h-6 w-6" />}
+          icon={<Trophy className="h-5 w-5" />}
           title="No leaderboard entries yet"
-          description="Complete ranked multiplayer matches to appear on the leaderboard."
+          description="Complete online multiplayer matches to appear on the leaderboard."
         />
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-slate-800 bg-[#0E131F]">
+        <div className="overflow-hidden rounded-2xl border border-[#E7E5E4] bg-white">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-800 bg-[#151C2C]/70 text-xs uppercase text-slate-400">
+            <thead className="border-b border-[#E7E5E4] bg-[#FAFAF9] text-xs uppercase text-[#737373]">
               <tr>
-                <th className="px-4 py-3">Rank</th>
-                <th className="px-4 py-3">Player</th>
-                <th className="px-4 py-3">Game</th>
-                <th className="px-4 py-3">Wins</th>
-                <th className="px-4 py-3">Score</th>
-                <th className="px-4 py-3 text-right">Rating</th>
+                <th className="px-4 py-3 font-medium">Rank</th>
+                <th className="px-4 py-3 font-medium">Player</th>
+                <th className="px-4 py-3 font-medium">Game</th>
+                <th className="px-4 py-3 font-medium">Wins</th>
+                <th className="px-4 py-3 font-medium">Score</th>
+                <th className="px-4 py-3 font-medium text-right">Rating</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/70">
+            <tbody className="divide-y divide-[#E7E5E4]">
               {rows.map((r, i) => (
-                <tr key={r.id} className="hover:bg-slate-800/30 transition-colors">
-                  <td className="px-4 py-3 font-mono text-slate-300">
+                <tr key={r.id} className="hover:bg-[#FAFAF9] transition-colors">
+                  <td className="px-4 py-3 font-mono text-xs text-[#737373]">
                     #{(page - 1) * pageSize + i + 1}
                   </td>
                   <td className="px-4 py-3">
-                    <Link
-                      href={`/profile/${r.user_id}`}
-                      className="font-medium text-white hover:text-blue-400"
-                    >
+                    <Link href={`/profile/${r.user_id}`} className="font-medium text-[#171717] hover:underline">
                       {r.username}
                     </Link>
                   </td>
-                  <td className="px-4 py-3 text-slate-400">{r.game_id}</td>
-                  <td className="px-4 py-3 text-emerald-400 font-medium">{r.wins}</td>
-                  <td className="px-4 py-3 font-mono text-slate-300">{r.score}</td>
+                  <td className="px-4 py-3 text-xs text-[#737373]">{r.game_id}</td>
+                  <td className="px-4 py-3 text-xs font-medium text-[#171717]">{r.wins}</td>
+                  <td className="px-4 py-3 font-mono text-xs text-[#737373]">{r.score}</td>
                   <td className="px-4 py-3 text-right">
-                    <Badge variant="primary">{r.rating} ELO</Badge>
+                    <Badge>{r.rating} ELO</Badge>
                   </td>
                 </tr>
               ))}

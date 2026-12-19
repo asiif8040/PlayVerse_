@@ -8,9 +8,9 @@ import { Footer } from "@/components/layout/Footer";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "PLAYVERSE — Real-Time Multiplayer Browser Gaming Platform",
+  title: "PLAYVERSE — Discover & Play Browser Games",
   description:
-    "Discover browser games, create private rooms, invite friends, and compete with players worldwide in real time.",
+    "Discover, play, and explore browser games — solo, against AI, or in real-time multiplayer with friends.",
 };
 
 export default function RootLayout({
@@ -19,8 +19,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${inter.className} min-h-screen bg-[#07090F] text-slate-100 flex flex-col`}>
+    <html lang="en">
+      <body className={`${inter.className} min-h-screen bg-white text-[#171717] flex flex-col`}>
         <AppProviders>
           <Navbar />
           <main className="flex-1">{children}</main>

@@ -1,23 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-pv-bg: #07090f;
-  --color-pv-surface: #0e131f;
-  --color-pv-elevated: #151c2c;
-  --color-pv-border: rgba(148, 163, 184, 0.14);
-  --color-pv-primary: #3b82f6;
-  --color-pv-secondary: #8b5cf6;
-  --color-pv-accent: #06b6d4;
-  --color-pv-success: #10b981;
-  --color-pv-warning: #f59e0b;
-  --color-pv-danger: #f43f5e;
+  --color-pv-bg: #ffffff;
+  --color-pv-surface: #f7f7f5;
+  --color-pv-muted: #fafaf9;
+  --color-pv-border: #e7e5e4;
+  --color-pv-text: #171717;
+  --color-pv-text-secondary: #737373;
+  --color-pv-accent: #171717;
 }
 
 @layer base {
   html,
   body {
-    background-color: #07090f;
-    color: #f1f5f9;
+    background-color: #ffffff;
+    color: #171717;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
   }
@@ -27,29 +24,13 @@
     height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #07090f;
+    background: #fafaf9;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1e293b;
+    background: #d6d3d1;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #334155;
+    background: #a8a29e;
   }
-}
-
-.pv-glass {
-  background: rgba(14, 19, 31, 0.72);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(148, 163, 184, 0.14);
-}
-
-.pv-hero-grid {
-  background-image:
-    radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.14), transparent 45%),
-    radial-gradient(circle at 80% 30%, rgba(139, 92, 246, 0.14), transparent 45%),
-    linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
 }

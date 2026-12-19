@@ -1,13 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { Zap, Lock, Hash, AlertCircle, Loader2, Users } from "lucide-react";
+import { Zap, Lock, Hash, AlertCircle, Loader2 } from "lucide-react";
 import type { GameConfig } from "@playverse/shared-types";
 import type { Room } from "@colyseus/sdk";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { useAuthStore } from "@/stores/useAuthStore";
 import {
   createPrivateMatch,
@@ -49,11 +48,7 @@ export function MultiplayerLobby({
       });
       onJoined(room);
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Could not connect to multiplayer server."
-      );
+      setError(err instanceof Error ? err.message : "Could not connect to multiplayer server.");
     } finally {
       setLoadingAction(null);
     }
@@ -72,11 +67,7 @@ export function MultiplayerLobby({
       });
       onJoined(room);
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Could not create private room."
-      );
+      setError(err instanceof Error ? err.message : "Could not create private room.");
     } finally {
       setLoadingAction(null);
     }
@@ -94,51 +85,39 @@ export function MultiplayerLobby({
       });
       onJoined(room);
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Failed to join room by code."
-      );
+      setError(err instanceof Error ? err.message : "Failed to join room by code.");
     } finally {
       setLoadingAction(null);
     }
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-[#0E131F] p-5">
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-[#E7E5E4] bg-[#FAFAF9] p-5">
         <div className="flex items-center gap-4">
           <img
             src={game.thumbnailUrl}
             alt={game.title}
-            className="h-16 w-28 rounded-xl object-cover border border-slate-800"
+            className="h-14 w-24 rounded-xl object-cover border border-[#E7E5E4]"
           />
           <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-xl font-bold text-white">{game.title}</h1>
-              <Badge variant="primary">{game.category}</Badge>
-            </div>
-            <p className="text-xs text-slate-400 mt-1 flex items-center gap-2">
-              <Users className="h-3.5 w-3.5" />
-              {game.minPlayers === game.maxPlayers
-                ? `${game.minPlayers} Players`
-                : `${game.minPlayers}-${game.maxPlayers} Players`}
-              <span>•</span>
-              <span>Playing as {displayName}</span>
+            <h1 className="text-lg font-semibold text-[#171717]">{game.title} — Lobby</h1>
+            <p className="text-xs text-[#737373] mt-0.5">
+              Playing as {displayName}
             </p>
           </div>
         </div>
 
-        {/* Mode selector */}
         {game.modes.length > 1 && (
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5">
             {game.modes.map((m) => (
               <button
                 key={m.id}
                 onClick={() => setSelectedMode(m.id)}
-                className={`rounded-xl px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
+                className={`rounded-lg px-3 py-1.5 text-xs font-medium border cursor-pointer ${
                   selectedMode === m.id
-                    ? "border-blue-500 bg-blue-500/20 text-blue-200"
-                    : "border-slate-800 bg-[#151C2C] text-slate-400 hover:text-white"
+                    ? "border-[#171717] bg-[#171717] text-white"
+                    : "border-[#E7E5E4] bg-white text-[#737373] hover:text-[#171717]"
                 }`}
               >
                 {m.label}
@@ -149,41 +128,32 @@ export function MultiplayerLobby({
       </div>
 
       {error && (
-        <div className="flex items-start gap-2.5 rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-rose-200">
-          <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" />
-          <div>
-            <p className="font-medium">Connection Error</p>
-            <p className="text-xs text-rose-300/90 mt-0.5">{error}</p>
-          </div>
+        <div className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
+          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+          <span>{error}</span>
         </div>
       )}
 
-      <div className="grid gap-6 md:grid-cols-3">
-        {/* Quick Play */}
-        <Card className={initialAction !== "private" && !initialRoomCode ? "border-blue-500/40" : ""}>
+      <div className="grid gap-5 md:grid-cols-3">
+        <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Zap className="h-5 w-5 text-blue-400" />
+            <CardTitle className="flex items-center gap-2 text-sm">
+              <Zap className="h-4 w-4 text-[#171717]" />
               Quick Play
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Automatically match with online players in a public room for{" "}
-              <span className="text-slate-200 font-medium">{game.title}</span>.
+            <p className="text-xs text-[#737373]">
+              Match automatically with online players in a public room.
             </p>
             <Button
-              size="lg"
               variant="primary"
               className="w-full"
               onClick={handleQuickPlay}
               disabled={loadingAction !== null}
             >
               {loadingAction === "quick" ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  Finding Match...
-                </>
+                <><Loader2 className="h-4 w-4 animate-spin" />Finding Match...</>
               ) : (
                 "Find Public Match"
               )}
@@ -191,24 +161,20 @@ export function MultiplayerLobby({
           </CardContent>
         </Card>
 
-        {/* Create Private Room */}
-        <Card className={initialAction === "private" ? "border-violet-500/40" : ""}>
+        <Card className={initialAction === "private" ? "border-[#171717]" : ""}>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Lock className="h-5 w-5 text-violet-400" />
+            <CardTitle className="flex items-center gap-2 text-sm">
+              <Lock className="h-4 w-4 text-[#171717]" />
               Create Private Room
             </CardTitle>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleCreatePrivate} className="space-y-3">
-              <p className="text-xs text-slate-400">
-                Get a 6-character room code to invite friends.
-              </p>
               <Input
                 type="password"
                 value={privatePassword}
                 onChange={(e) => setPrivatePassword(e.target.value)}
-                placeholder="Optional room password"
+                placeholder="Optional password"
               />
               <Button
                 type="submit"
@@ -216,24 +182,16 @@ export function MultiplayerLobby({
                 className="w-full"
                 disabled={loadingAction !== null}
               >
-                {loadingAction === "private" ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    Creating...
-                  </>
-                ) : (
-                  "Create Private Room"
-                )}
+                {loadingAction === "private" ? "Creating..." : "Create Room"}
               </Button>
             </form>
           </CardContent>
         </Card>
 
-        {/* Join by Code */}
-        <Card className={initialRoomCode ? "border-cyan-500/40" : ""}>
+        <Card className={initialRoomCode ? "border-[#171717]" : ""}>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Hash className="h-5 w-5 text-cyan-400" />
+            <CardTitle className="flex items-center gap-2 text-sm">
+              <Hash className="h-4 w-4 text-[#171717]" />
               Join with Room Code
             </CardTitle>
           </CardHeader>
@@ -242,7 +200,7 @@ export function MultiplayerLobby({
               <Input
                 value={joinCode}
                 onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
-                placeholder="e.g. A7K9M2"
+                placeholder="Room code (e.g. A7K9M2)"
                 maxLength={8}
                 required
                 className="font-mono uppercase tracking-widest"
@@ -251,7 +209,7 @@ export function MultiplayerLobby({
                 type="password"
                 value={joinPassword}
                 onChange={(e) => setJoinPassword(e.target.value)}
-                placeholder="Room password (if required)"
+                placeholder="Password (if required)"
               />
               <Button
                 type="submit"
@@ -259,14 +217,7 @@ export function MultiplayerLobby({
                 className="w-full"
                 disabled={loadingAction !== null}
               >
-                {loadingAction === "join" ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    Joining...
-                  </>
-                ) : (
-                  "Join Room"
-                )}
+                {loadingAction === "join" ? "Joining..." : "Join Room"}
               </Button>
             </form>
           </CardContent>

@@ -59,7 +59,6 @@ function extractSnapshot(room: Room): SyncedRoomSnapshot {
   const s = (room.state ?? {}) as Record<string, unknown>;
   const playersMap = s.players as
     | { entries?: () => Iterable<[string, Record<string, unknown>]> }
-    | Map<string, Record<string, unknown>>
     | undefined;
 
   const players: RoomPlayerInfo[] = [];
@@ -216,25 +215,25 @@ export function GameShell({ game, room: initialRoom, onExit, children }: GameShe
 
   const myPlayer = snapshot.players.find((p) => p.sessionId === room.sessionId);
   const isHost = snapshot.hostSessionId === room.sessionId;
-  const canStart = snapshot.players.length >= game.minPlayers;
+  const canStart = snapshot.players.length >= Math.max(2, game.minPlayers);
 
   return (
     <div
       ref={containerRef}
-      className="mx-auto max-w-7xl px-3 py-4 sm:px-6 sm:py-6 space-y-4 bg-[#07090F]"
+      className="mx-auto max-w-7xl px-3 py-4 sm:px-6 sm:py-6 space-y-4 bg-white"
     >
       {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-[#0E131F] px-4 py-3">
-        <div className="flex items-center gap-3">
-          <h1 className="text-base sm:text-lg font-bold text-white">{game.title}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E7E5E4] bg-[#FAFAF9] px-4 py-2.5">
+        <div className="flex items-center gap-2.5">
+          <h1 className="text-sm sm:text-base font-semibold text-[#171717]">{game.title}</h1>
           {snapshot.roomCode && (
             <button
               onClick={handleCopyInvite}
-              className="flex items-center gap-1.5 rounded-xl border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-mono font-semibold text-blue-300 hover:bg-blue-500/20 transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 rounded-lg border border-[#E7E5E4] bg-white px-2.5 py-1 text-xs font-mono font-medium text-[#171717] hover:bg-[#F7F7F5] transition-colors cursor-pointer"
               title="Copy invite link"
             >
-              <span>ROOM: {snapshot.roomCode}</span>
-              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+              <span>Room: {snapshot.roomCode}</span>
+              {copied ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3 text-[#737373]" />}
             </button>
           )}
           <Badge
@@ -246,45 +245,25 @@ export function GameShell({ game, room: initialRoom, onExit, children }: GameShe
                 : "danger"
             }
           >
-            {connStatus === "connected" ? (
-              <Wifi className="h-3 w-3" />
-            ) : (
-              <WifiOff className="h-3 w-3" />
-            )}
+            {connStatus === "connected" ? <Wifi className="h-3 w-3" /> : <WifiOff className="h-3 w-3" />}
             {connStatus}
           </Badge>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           {snapshot.turnTimeRemaining > 0 && snapshot.phase === "playing" && (
-            <Badge variant="warning" className="font-mono text-xs px-3 py-1">
+            <Badge variant="warning" className="font-mono text-xs px-2.5 py-1">
               {snapshot.turnTimeRemaining}s
             </Badge>
           )}
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={toggleSound}
-            title={soundEnabled ? "Mute sound" : "Enable sound"}
-            aria-label="Toggle sound"
-          >
+          <Button variant="ghost" size="icon" onClick={toggleSound} aria-label="Toggle sound">
             {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
           </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={handleFullscreen}
-            title="Toggle fullscreen"
-            aria-label="Toggle fullscreen"
-          >
-            {isFullscreen ? (
-              <Minimize2 className="h-4 w-4" />
-            ) : (
-              <Maximize2 className="h-4 w-4" />
-            )}
+          <Button variant="ghost" size="icon" onClick={handleFullscreen} aria-label="Toggle fullscreen">
+            {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
           </Button>
-          <Button variant="danger" size="sm" onClick={handleExit}>
-            <LogOut className="h-4 w-4" />
+          <Button variant="outline" size="sm" onClick={handleExit}>
+            <LogOut className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Exit</span>
           </Button>
         </div>
@@ -292,18 +271,17 @@ export function GameShell({ game, room: initialRoom, onExit, children }: GameShe
 
       {/* Main Arena + Sidebar */}
       <div className="grid gap-4 lg:grid-cols-12 items-start">
-        {/* Game Canvas Area */}
-        <div className="lg:col-span-8 xl:col-span-9 relative rounded-2xl border border-slate-800 bg-[#0B0F1A] p-4 sm:p-6 min-h-[460px] flex flex-col items-center justify-center">
+        <div className="lg:col-span-8 xl:col-span-9 relative rounded-2xl border border-[#E7E5E4] bg-[#F7F7F5] p-4 sm:p-6 min-h-[460px] flex flex-col items-center justify-center">
           {snapshot.phase === "waiting" ? (
-            <div className="w-full max-w-md text-center space-y-6 py-8">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-500/15 text-blue-400 border border-blue-500/30">
-                <Users className="h-7 w-7" />
+            <div className="w-full max-w-md text-center space-y-5 py-8">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-white border border-[#E7E5E4] text-[#171717]">
+                <Users className="h-6 w-6" />
               </div>
               <div>
-                <h2 className="text-xl font-bold text-white">Waiting for Players</h2>
-                <p className="text-sm text-slate-400 mt-1">
+                <h2 className="text-lg font-semibold text-[#171717]">Waiting for Players</h2>
+                <p className="text-sm text-[#737373] mt-1">
                   {snapshot.players.length} / {game.maxPlayers} players in room{" "}
-                  <span className="font-mono text-blue-300">{snapshot.roomCode}</span>
+                  <span className="font-mono text-[#171717] font-medium">{snapshot.roomCode}</span>
                 </p>
               </div>
 
@@ -311,14 +289,14 @@ export function GameShell({ game, room: initialRoom, onExit, children }: GameShe
                 {snapshot.players.map((p) => (
                   <div
                     key={p.sessionId}
-                    className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#121827] px-4 py-2.5"
+                    className="flex items-center justify-between rounded-xl border border-[#E7E5E4] bg-white px-4 py-2.5"
                   >
-                    <div className="flex items-center gap-2.5">
-                      {p.isHost && <Crown className="h-4 w-4 text-amber-400" />}
-                      <span className="text-sm font-medium text-white">
+                    <div className="flex items-center gap-2">
+                      {p.isHost && <Crown className="h-3.5 w-3.5 text-amber-500" />}
+                      <span className="text-sm font-medium text-[#171717]">
                         {p.username}
                         {p.sessionId === room.sessionId && (
-                          <span className="ml-1.5 text-xs text-slate-400">(You)</span>
+                          <span className="ml-1.5 text-xs text-[#737373]">(You)</span>
                         )}
                       </span>
                     </div>
@@ -329,9 +307,9 @@ export function GameShell({ game, room: initialRoom, onExit, children }: GameShe
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-3">
+              <div className="flex flex-wrap items-center justify-center gap-2.5">
                 <Button variant="outline" onClick={handleCopyInvite}>
-                  <Copy className="h-4 w-4" />
+                  <Copy className="h-3.5 w-3.5" />
                   Copy Invite Link
                 </Button>
                 {!isHost && (
@@ -343,14 +321,10 @@ export function GameShell({ game, room: initialRoom, onExit, children }: GameShe
                   </Button>
                 )}
                 {isHost && (
-                  <Button
-                    variant="primary"
-                    disabled={!canStart}
-                    onClick={() => room.send("start_game")}
-                  >
+                  <Button variant="primary" disabled={!canStart} onClick={() => room.send("start_game")}>
                     {canStart
                       ? "Start Match"
-                      : `Need ${game.minPlayers - snapshot.players.length} more player(s)`}
+                      : `Need ${Math.max(2, game.minPlayers) - snapshot.players.length} more player(s)`}
                   </Button>
                 )}
               </div>
@@ -359,23 +333,22 @@ export function GameShell({ game, room: initialRoom, onExit, children }: GameShe
             <>
               {children({ room, snapshot, mySessionId: room.sessionId })}
 
-              {/* Match Result Overlay */}
               {snapshot.phase === "finished" && (
-                <div className="mt-6 w-full max-w-md rounded-2xl border border-blue-500/40 bg-[#0E131F]/95 p-5 text-center space-y-4 shadow-2xl">
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-400">
-                    <Trophy className="h-6 w-6" />
+                <div className="mt-6 w-full max-w-md rounded-2xl border border-[#E7E5E4] bg-white p-5 text-center space-y-4 shadow-sm">
+                  <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[#F7F7F5] border border-[#E7E5E4] text-[#171717]">
+                    <Trophy className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-white">
+                    <h3 className="text-base font-semibold text-[#171717]">
                       {snapshot.winnerSessionId === "draw"
                         ? "Match Drawn"
                         : snapshot.winnerSessionId === room.sessionId
-                        ? "Victory!"
+                        ? "Victory"
                         : "Match Complete"}
                     </h3>
-                    <p className="text-sm text-slate-300 mt-1">{snapshot.winReason}</p>
+                    <p className="text-sm text-[#737373] mt-1">{snapshot.winReason}</p>
                   </div>
-                  <div className="flex items-center justify-center gap-3">
+                  <div className="flex items-center justify-center gap-2.5">
                     <Button
                       variant="primary"
                       disabled={rematchRequested}
@@ -384,10 +357,10 @@ export function GameShell({ game, room: initialRoom, onExit, children }: GameShe
                         room.send("rematch");
                       }}
                     >
-                      <RotateCcw className="h-4 w-4" />
-                      {rematchRequested ? "Waiting for opponent..." : "Rematch"}
+                      <RotateCcw className="h-3.5 w-3.5" />
+                      {rematchRequested ? "Waiting..." : "Rematch"}
                     </Button>
-                    <Button variant="secondary" onClick={handleExit}>
+                    <Button variant="outline" onClick={handleExit}>
                       Return to Lobby
                     </Button>
                   </div>
@@ -397,73 +370,68 @@ export function GameShell({ game, room: initialRoom, onExit, children }: GameShe
           )}
         </div>
 
-        {/* Right Sidebar: Players & In-Game Chat */}
+        {/* Right Sidebar */}
         <div className="lg:col-span-4 xl:col-span-3 space-y-4">
-          {/* Player List */}
-          <div className="rounded-2xl border border-slate-800 bg-[#0E131F] p-4 space-y-3">
-            <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <div className="rounded-2xl border border-[#E7E5E4] bg-white p-4 space-y-3">
+            <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#737373]">
               <Users className="h-3.5 w-3.5" />
               Players ({snapshot.players.length}/{game.maxPlayers})
             </h3>
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               {snapshot.players.map((p) => {
                 const isTurn =
-                  snapshot.phase === "playing" &&
-                  snapshot.currentTurnSessionId === p.sessionId;
+                  snapshot.phase === "playing" && snapshot.currentTurnSessionId === p.sessionId;
                 return (
                   <div
                     key={p.sessionId}
                     className={`flex items-center justify-between rounded-xl px-3 py-2 border ${
                       isTurn
-                        ? "border-blue-500/60 bg-blue-500/10"
-                        : "border-slate-800/80 bg-[#151C2C]/60"
+                        ? "border-[#171717] bg-[#FAFAF9]"
+                        : "border-[#E7E5E4] bg-white"
                     }`}
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <span
                         className={`h-2 w-2 rounded-full shrink-0 ${
-                          p.connected ? "bg-emerald-400" : "bg-amber-400 animate-pulse"
+                          p.connected ? "bg-emerald-500" : "bg-amber-500"
                         }`}
                       />
-                      <span className="truncate text-sm font-medium text-white">
+                      <span className="truncate text-xs font-medium text-[#171717]">
                         {p.username}
                       </span>
-                      {p.isHost && <Crown className="h-3.5 w-3.5 text-amber-400 shrink-0" />}
+                      {p.isHost && <Crown className="h-3 w-3 text-amber-500 shrink-0" />}
                     </div>
-                    <span className="text-xs font-mono text-slate-300">{p.score} pts</span>
+                    <span className="text-xs font-mono text-[#737373]">{p.score} pts</span>
                   </div>
                 );
               })}
             </div>
           </div>
 
-          {/* Chat */}
-          <div className="flex h-80 flex-col rounded-2xl border border-slate-800 bg-[#0E131F] p-4">
-            <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
+          <div className="flex h-72 flex-col rounded-2xl border border-[#E7E5E4] bg-white p-4">
+            <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#737373] mb-3">
               <MessageSquare className="h-3.5 w-3.5" />
-              Room Chat
+              Chat
             </h3>
-            <div className="flex-1 overflow-y-auto space-y-2 pr-1 text-xs">
+            <div className="flex-1 overflow-y-auto space-y-1.5 pr-1 text-xs">
               {snapshot.chat.map((m) => (
-                <div key={m.id} className={m.isSystem ? "text-slate-500 italic" : "text-slate-200"}>
+                <div key={m.id} className={m.isSystem ? "text-[#737373] italic" : "text-[#171717]"}>
                   {!m.isSystem && (
-                    <span className="font-semibold text-blue-400 mr-1.5">
-                      {m.senderName}:
-                    </span>
+                    <span className="font-semibold mr-1.5">{m.senderName}:</span>
                   )}
                   <span>{m.text}</span>
                 </div>
               ))}
               <div ref={chatEndRef} />
             </div>
-            <form onSubmit={handleSendChat} className="mt-3 flex gap-2">
+            <form onSubmit={handleSendChat} className="mt-3 flex gap-1.5">
               <Input
                 value={chatInput}
                 onChange={(e) => setChatInput(e.target.value)}
-                placeholder="Type a message..."
-                className="h-9 text-xs"
+                placeholder="Message..."
+                className="h-8 text-xs"
               />
-              <Button type="submit" size="icon" variant="secondary" className="h-9 w-9 shrink-0">
+              <Button type="submit" size="icon" variant="secondary" className="h-8 w-8 shrink-0">
                 <Send className="h-3.5 w-3.5" />
               </Button>
             </form>

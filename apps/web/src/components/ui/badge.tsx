@@ -7,12 +7,12 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 
 export function Badge({ className, variant = "default", ...props }: BadgeProps) {
   const variants: Record<NonNullable<BadgeProps["variant"]>, string> = {
-    default: "bg-slate-800/90 text-slate-300 border-slate-700/80",
-    primary: "bg-blue-500/15 text-blue-300 border-blue-500/30",
-    secondary: "bg-violet-500/15 text-violet-300 border-violet-500/30",
-    success: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
-    warning: "bg-amber-500/15 text-amber-300 border-amber-500/30",
-    danger: "bg-rose-500/15 text-rose-300 border-rose-500/30",
+    default: "bg-[#F7F7F5] text-[#525252] border-[#E7E5E4]",
+    primary: "bg-[#171717] text-white border-[#171717]",
+    secondary: "bg-[#FAFAF9] text-[#171717] border-[#E7E5E4]",
+    success: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    warning: "bg-amber-50 text-amber-800 border-amber-200",
+    danger: "bg-rose-50 text-rose-700 border-rose-200",
   };
 
   return (

@@ -9,7 +9,7 @@ interface Props {
   paused: boolean;
   restartKey: number;
   soundVol: number;
-  graphicsQuality: "low" | "medium" | "high";
+  graphicsQuality: "low" | "medium" | "high" | "ultra";
   reportGameOver: (res: { score: number; won: boolean; summary: string }) => void;
 }
 

@@ -21,9 +21,9 @@ export default async function ProfilePage({
     return (
       <div className="mx-auto max-w-4xl px-4 py-12">
         <EmptyState
-          icon={<Gamepad2 className="h-6 w-6" />}
+          icon={<Gamepad2 className="h-5 w-5" />}
           title="Profiles require Supabase"
-          description="Configure Supabase environment variables to view persistent player profiles and match history."
+          description="Configure Supabase to view persistent player profiles and match history."
           action={
             <Link href="/games">
               <Button variant="primary">Explore Games</Button>
@@ -44,7 +44,7 @@ export default async function ProfilePage({
     return (
       <div className="mx-auto max-w-4xl px-4 py-12">
         <EmptyState
-          icon={<Gamepad2 className="h-6 w-6" />}
+          icon={<Gamepad2 className="h-5 w-5" />}
           title="Player not found"
           description="This player profile does not exist."
         />
@@ -59,10 +59,7 @@ export default async function ProfilePage({
       .eq("user_id", id)
       .order("created_at", { ascending: false })
       .limit(20),
-    supabase
-      .from("user_favorites")
-      .select("game_id")
-      .eq("user_id", id),
+    supabase.from("user_favorites").select("game_id").eq("user_id", id),
   ]);
 
   const matches = matchRows ?? [];
@@ -80,26 +77,24 @@ export default async function ProfilePage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-8">
-      {/* Header */}
-      <div className="rounded-3xl border border-slate-800 bg-[#0E131F] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-        <div className="flex items-center gap-5">
-          <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-violet-600 text-3xl font-black text-white shadow-xl">
+      <div className="rounded-2xl border border-[#E7E5E4] bg-[#FAFAF9] p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="flex items-center gap-4">
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#171717] text-2xl font-semibold text-white">
             {profile.username[0]?.toUpperCase() ?? "P"}
           </div>
           <div>
-            <div className="flex items-center gap-2.5">
-              <h1 className="text-2xl font-bold text-white">{profile.username}</h1>
-              <Badge variant="primary">{profile.role}</Badge>
+            <div className="flex items-center gap-2">
+              <h1 className="text-xl font-semibold text-[#171717]">{profile.username}</h1>
+              <Badge>{profile.role}</Badge>
             </div>
-            <p className="mt-1 text-xs font-mono text-slate-500">ID: {profile.id}</p>
-            <p className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-400">
+            <p className="mt-1 flex items-center gap-1.5 text-xs text-[#737373]">
               <Calendar className="h-3.5 w-3.5" />
               Joined {new Date(profile.created_at).toLocaleDateString()}
             </p>
           </div>
         </div>
 
-        <div className="grid grid-cols-4 gap-3 w-full sm:w-auto">
+        <div className="grid grid-cols-4 gap-2.5 w-full sm:w-auto">
           <StatBox label="Matches" value={totalMatches} />
           <StatBox label="Wins" value={wins} />
           <StatBox label="Losses" value={losses} />
@@ -108,21 +103,20 @@ export default async function ProfilePage({
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* Match History */}
         <Card className="lg:col-span-8">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <History className="h-5 w-5 text-blue-400" />
+            <CardTitle className="flex items-center gap-2 text-sm">
+              <History className="h-4 w-4 text-[#737373]" />
               Recent Match History
             </CardTitle>
           </CardHeader>
           <CardContent>
             {matches.length === 0 ? (
-              <p className="text-sm text-slate-400 py-6 text-center">
+              <p className="text-sm text-[#737373] py-6 text-center">
                 No completed matches recorded yet.
               </p>
             ) : (
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 {matches.map((m: Record<string, unknown>, idx: number) => {
                   const matchMeta = m.matches as { game_id?: string; mode?: string } | null;
                   const game = matchMeta?.game_id ? getGameById(matchMeta.game_id) : undefined;
@@ -130,28 +124,24 @@ export default async function ProfilePage({
                   return (
                     <div
                       key={idx}
-                      className="flex items-center justify-between rounded-xl border border-slate-800/80 bg-[#151C2C]/60 px-4 py-3"
+                      className="flex items-center justify-between rounded-xl border border-[#E7E5E4] bg-white px-4 py-3"
                     >
                       <div>
-                        <p className="text-sm font-medium text-white">
+                        <p className="text-sm font-medium text-[#171717]">
                           {game?.title ?? matchMeta?.game_id ?? "Match"}
                         </p>
-                        <p className="text-xs text-slate-400">
-                          Mode: {matchMeta?.mode ?? "standard"} •{" "}
-                          {new Date(String(m.created_at)).toLocaleString()}
+                        <p className="text-xs text-[#737373]">
+                          {matchMeta?.mode ?? "standard"} ·{" "}
+                          {new Date(String(m.created_at)).toLocaleDateString()}
                         </p>
                       </div>
                       <div className="flex items-center gap-3">
-                        <span className="text-xs font-mono text-slate-300">
+                        <span className="text-xs font-mono text-[#737373]">
                           {Number(m.score ?? 0)} pts
                         </span>
                         <Badge
                           variant={
-                            res === "win"
-                              ? "success"
-                              : res === "draw"
-                              ? "warning"
-                              : "danger"
+                            res === "win" ? "success" : res === "draw" ? "warning" : "danger"
                           }
                         >
                           {res.toUpperCase()}
@@ -165,12 +155,11 @@ export default async function ProfilePage({
           </CardContent>
         </Card>
 
-        {/* Achievements & Favorites */}
         <div className="lg:col-span-4 space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Award className="h-5 w-5 text-amber-400" />
+              <CardTitle className="flex items-center gap-2 text-sm">
+                <Award className="h-4 w-4 text-[#737373]" />
                 Achievements
               </CardTitle>
             </CardHeader>
@@ -180,8 +169,8 @@ export default async function ProfilePage({
                   key={a.label}
                   className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs border ${
                     a.unlocked
-                      ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"
-                      : "border-slate-800 bg-slate-900/40 text-slate-500"
+                      ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                      : "border-[#E7E5E4] bg-[#FAFAF9] text-[#737373]"
                   }`}
                 >
                   <span>{a.label}</span>
@@ -193,14 +182,14 @@ export default async function ProfilePage({
 
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Heart className="h-5 w-5 text-rose-400" />
-                Favorite Games
+              <CardTitle className="flex items-center gap-2 text-sm">
+                <Heart className="h-4 w-4 text-[#737373]" />
+                Favorites
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2">
+            <CardContent className="space-y-1.5">
               {(favRows ?? []).length === 0 ? (
-                <p className="text-xs text-slate-500">No favorite games yet.</p>
+                <p className="text-xs text-[#737373]">No favorite games yet.</p>
               ) : (
                 (favRows ?? []).map((f: { game_id: string }) => {
                   const g = getGameById(f.game_id);
@@ -209,7 +198,7 @@ export default async function ProfilePage({
                     <Link
                       key={g.id}
                       href={`/games/${g.slug}`}
-                      className="block rounded-xl bg-[#151C2C]/70 px-3 py-2 text-sm text-slate-200 hover:text-white"
+                      className="block rounded-lg border border-[#E7E5E4] bg-white px-3 py-2 text-xs font-medium text-[#171717] hover:bg-[#FAFAF9]"
                     >
                       {g.title}
                     </Link>
@@ -226,9 +215,9 @@ export default async function ProfilePage({
 
 function StatBox({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="rounded-2xl border border-slate-800 bg-[#151C2C]/60 px-3.5 py-2.5 text-center">
-      <p className="text-lg font-bold text-white">{value}</p>
-      <p className="text-[11px] text-slate-400">{label}</p>
+    <div className="rounded-xl border border-[#E7E5E4] bg-white px-3.5 py-2.5 text-center">
+      <p className="text-base font-semibold text-[#171717]">{value}</p>
+      <p className="text-[11px] text-[#737373]">{label}</p>
     </div>
   );
 }

@@ -12,28 +12,29 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "primary", size = "md", ...props }, ref) => {
     const variants: Record<NonNullable<ButtonProps["variant"]>, string> = {
       primary:
-        "bg-gradient-to-r from-blue-600 to-violet-600 text-white hover:from-blue-500 hover:to-violet-500 shadow-lg shadow-blue-500/20 border border-blue-400/20",
+        "bg-[#171717] text-white hover:bg-[#2E2E2E] border border-[#171717]",
       secondary:
-        "bg-slate-800/90 text-slate-100 hover:bg-slate-700/90 border border-slate-700/80",
+        "bg-[#F7F7F5] text-[#171717] hover:bg-[#EFEFED] border border-[#E7E5E4]",
       outline:
-        "bg-transparent text-slate-200 hover:bg-slate-800/60 border border-slate-700",
-      ghost: "bg-transparent text-slate-300 hover:bg-slate-800/60 hover:text-white",
+        "bg-white text-[#171717] hover:bg-[#FAFAF9] border border-[#E7E5E4]",
+      ghost:
+        "bg-transparent text-[#525252] hover:bg-[#F7F7F5] hover:text-[#171717]",
       danger:
-        "bg-rose-600/90 text-white hover:bg-rose-500 border border-rose-400/20",
+        "bg-[#DC2626] text-white hover:bg-[#B91C1C] border border-[#DC2626]",
     };
 
     const sizes: Record<NonNullable<ButtonProps["size"]>, string> = {
       sm: "h-8 px-3 text-xs rounded-lg gap-1.5",
-      md: "h-10 px-4 text-sm rounded-xl gap-2",
-      lg: "h-12 px-6 text-base rounded-xl gap-2.5",
-      icon: "h-10 w-10 rounded-xl",
+      md: "h-9 px-4 text-sm rounded-lg gap-2",
+      lg: "h-11 px-5 text-sm rounded-xl gap-2",
+      icon: "h-9 w-9 rounded-lg",
     };
 
     return (
       <button
         ref={ref}
         className={cn(
-          "inline-flex items-center justify-center font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 disabled:pointer-events-none disabled:opacity-50 cursor-pointer active:scale-[0.98]",
+          "inline-flex items-center justify-center font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171717]/30 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
           variants[variant],
           sizes[size],
           className
