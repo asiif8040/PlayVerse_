@@ -33,9 +33,9 @@ export function JungleEscapeDetailClient({
   return (
     <div className="bg-white text-[#191D19]">
       {/* SECTION A — Cinematic Game Hero */}
-      <section className="relative bg-[#14251C] text-white overflow-hidden">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 lg:py-12">
-          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#171B18]">
+      <section className="relative bg-[#171A18] text-white overflow-hidden">
+        <div className="pv-container py-8 lg:py-12">
+          <div className="relative overflow-hidden rounded-[3px] border border-white/10 bg-[#171B18]">
             <img
               src="/images/games/jungle/hero.svg"
               alt="Jungle Escape — Endless 3D Survival Runner"

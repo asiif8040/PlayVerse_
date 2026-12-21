@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/client";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { useUiStore } from "@/stores/useUiStore";
 import { X, CheckCircle2, AlertCircle, Info } from "lucide-react";
+import { MotionConfig } from "framer-motion";
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
   const { setAuth, initGuest, setLoading, setFavorites } = useAuthStore();
@@ -76,7 +77,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   }, [initGuest, setAuth, setFavorites, setLoading]);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       {children}
       <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0">
         {toasts.map((toast) => (
@@ -109,6 +110,6 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
           </div>
         ))}
       </div>
-    </>
+    </MotionConfig>
   );
 }

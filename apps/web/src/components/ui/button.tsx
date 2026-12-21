@@ -12,29 +12,29 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "primary", size = "md", ...props }, ref) => {
     const variants: Record<NonNullable<ButtonProps["variant"]>, string> = {
       primary:
-        "bg-[#171717] text-white hover:bg-[#2E2E2E] border border-[#171717]",
+        "bg-[#D92B2B] text-white hover:bg-[#B81E1E] border border-[#D92B2B] hover:border-[#B81E1E]",
       secondary:
-        "bg-[#F7F7F5] text-[#171717] hover:bg-[#EFEFED] border border-[#E7E5E4]",
+        "bg-[#111111] text-white hover:bg-[#242424] border border-[#111111] hover:border-[#242424]",
       outline:
-        "bg-white text-[#171717] hover:bg-[#FAFAF9] border border-[#E7E5E4]",
+        "bg-transparent text-[#111111] hover:bg-[#111111] hover:text-white border border-[#111111]",
       ghost:
-        "bg-transparent text-[#525252] hover:bg-[#F7F7F5] hover:text-[#171717]",
+        "bg-transparent text-[#777777] hover:bg-[#F5F5F2] hover:text-[#111111]",
       danger:
-        "bg-[#DC2626] text-white hover:bg-[#B91C1C] border border-[#DC2626]",
+        "bg-[#B81E1E] text-white hover:bg-[#991B1B] border border-[#B81E1E]",
     };
 
     const sizes: Record<NonNullable<ButtonProps["size"]>, string> = {
-      sm: "h-8 px-3 text-xs rounded-lg gap-1.5",
-      md: "h-9 px-4 text-sm rounded-lg gap-2",
-      lg: "h-11 px-5 text-sm rounded-xl gap-2",
-      icon: "h-9 w-9 rounded-lg",
+      sm: "h-8 px-3.5 text-[11px] uppercase tracking-[0.1em] rounded-none gap-1.5",
+      md: "h-10 px-5 text-[11px] uppercase tracking-[0.12em] rounded-none gap-2",
+      lg: "h-12 px-7 text-xs uppercase tracking-[0.14em] rounded-none gap-2.5",
+      icon: "h-9 w-9 rounded-none",
     };
 
     return (
       <button
         ref={ref}
         className={cn(
-          "inline-flex items-center justify-center font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171717]/30 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+          "inline-flex items-center justify-center font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D92B2B]/40 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
           variants[variant],
           sizes[size],
           className
